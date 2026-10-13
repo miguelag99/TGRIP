@@ -1,6 +1,8 @@
 import os
+import sys
 import warnings
 from importlib.util import find_spec
+from pathlib import Path
 from typing import Callable, Optional
 
 import torch
@@ -19,12 +21,18 @@ def extras(cfg: DictConfig) -> None:
     - Ignoring python warnings
     - Setting tags from command line
     - Rich config printing
+    - Saving the terminal output to a file
     """
 
     # return if no `extras` config
     if not cfg.get("extras"):
         log.warning("Extras config not found! <cfg.extras=null>")
         return
+
+    # mirror the terminal output to a file (done first so the rest of the run is captured)
+    if cfg.extras.get("save_terminal_output"):
+        save_terminal_output(Path(cfg.paths.output_dir, "terminal.log"))
+        log.info("Saving terminal output! <cfg.extras.save_terminal_output=True>")
 
     # disable python warnings
     if cfg.extras.get("ignore_warnings"):
@@ -40,6 +48,24 @@ def extras(cfg: DictConfig) -> None:
     if cfg.extras.get("print_config"):
         log.info("Printing config tree with Rich! <cfg.extras.print_config=True>")
         rich_utils.print_config_tree(cfg, resolve=True, save_to_file=True)
+
+
+def save_terminal_output(path: Path) -> None:
+    """Mirrors everything written to stdout/stderr into `path`, leaving the terminal untouched.
+
+    `write` is patched on the existing stream objects instead of replacing `sys.stdout`, because
+    Hydra's console log handler already holds a reference to the original stream. The file is
+    opened in append mode so DDP child processes (which re-run the entry script) share it.
+    """
+    file = open(path, "a", buffering=1)
+
+    for stream in (sys.stdout, sys.stderr):
+
+        def write(data, _write=stream.write):
+            file.write(data)
+            return _write(data)
+
+        stream.write = write
 
 
 def task_wrapper(task_func: Callable) -> Callable:
