@@ -43,6 +43,12 @@ RUN apt-get update && apt-get install -y \
     jupyter \
     && rm -rf /var/lib/apt/lists/*
 
+# Georgia font for paper figures (tgrip/bev_feature_vis.py), from the MS core fonts
+RUN echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections \
+    && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y ttf-mscorefonts-installer fontconfig \
+    && fc-cache -f \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install UV
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 ENV UV_LINK_MODE=copy
