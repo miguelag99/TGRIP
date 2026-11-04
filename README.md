@@ -172,6 +172,24 @@ uv run tgrip/utils/create_semantic_gt_<model>.py
 
 You can change the model used inside each script. In create_semantic_gt_clip.py, it is selected with `+clip_model` (default `openai/clip-vit-base-patch32`), e.g. `+clip_model=openai/clip-vit-large-patch14` for CLIP-L/14.
 
+### 2.3 BEVPredFormer baseline evaluation
+
+The BEVPredFormer baseline reported in the TGRIP paper is the same network without the text encoder and the semantic head, so the BEV semantic embeddings are not needed. Download its checkpoints (see [Model checkpoints](#3-model-checkpoints)) into `checkpoints/`:
+
+```bash
+wget -P checkpoints https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/BEVPredFormer_scale05.ckpt
+wget -P checkpoints https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/BEVPredFormer_scale05_short_range.ckpt
+```
+
+Then evaluate on the nuScenes validation split inside the Docker container (both configs use an NMS kernel of 9 in the instance post-processing):
+
+```bash
+uv run tgrip/val.py --config-name eval_baseline        # long range, 100x100 m
+uv run tgrip/val.py --config-name eval_baseline_short  # short range, 30x30 m
+```
+
+The configurations are [eval_baseline.yaml](./configs/eval_baseline.yaml) and [eval_baseline_short.yaml](./configs/eval_baseline_short.yaml). IoU and VPQ are printed at the end of the run (`val_bev_metric_iou_Time_Avg`, `val_vpq_metric`).
+
 ## 3. Model checkpoints
 
 The model checkpoints for the different versions of TGRIP are available in the [TGRIP GitHub repository](https://github.com/miguelag99/TGRIP/releases/tag/v1.1.0).
@@ -181,6 +199,8 @@ The model checkpoints for the different versions of TGRIP are available in the [
 | TGRIP_visual_CLIPL14.ckpt | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPL14.ckpt) |
 | TGRIP_visual_CLIPL14_short.ckpt | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPL14_short.ckpt) |
 | TGRIP_visual_CLIPB16.ckpt | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPB16.ckpt) |
+| BEVPredFormer_scale05.ckpt (baseline, long range) | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/BEVPredFormer_scale05.ckpt) |
+| BEVPredFormer_scale05_short_range.ckpt (baseline, short range) | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/BEVPredFormer_scale05_short_range.ckpt) |
 
 The configuration files default to CLIP-L/14. To use the CLIP-B/16 checkpoint, change:
 
