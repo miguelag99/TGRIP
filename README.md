@@ -28,6 +28,24 @@
     </a>
 </div>
 
+<p align="center">
+  <img src="docs/architecture.png" width="900" alt="TGRIP architecture">
+</p>
+
+TGRIP predicts future vehicle instances in BEV from a multi-camera sweep. During training,
+a semantic branch supervises the BEV features with instance-aware BEV semantics generated
+by a vision-language model; this branch is not used at inference.
+
+## Qualitative results
+
+<p align="center">
+  <img src="docs/qualitative1.png" width="900" alt="Qualitative results on nuScenes val">
+</p>
+
+Instance prediction on nuScenes val: ground truth, BEVPredFormer baseline and TGRIP.
+More examples, including BEV feature visualizations (PCA and foreground/background maps)
+for the baseline and TGRIP, are in the [docs](./docs) folder.
+
 ## 1. NuScenes Dataset
 
 Download the NuScenes dataset from the [official website](https://www.nuscenes.org/download) and extract the files in a folder with the following structure:
