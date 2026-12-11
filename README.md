@@ -14,18 +14,26 @@
   <sup>1</sup> Universidad de Alcalá
 </p>
 
+<p align="center">
+    📝 <a href="https://www.sciencedirect.com/science/article/pii/S0262885626004075">Image and Vision Computing</a> ·
+    📔 <a href="https://arxiv.org/abs/2607.04812">arXiv</a> ·
+    🏋️‍♂️ <a href="https://github.com/miguelag99/TGRIP/releases/tag/v1.1.0">Weights</a>
+</p>
+
 <div align=center>
+    <img src="https://img.shields.io/badge/Changelog-v1.1.0-2ea44f?style=for-the-badge" alt="CHANGELOG">
     <img src="https://img.shields.io/badge/Python-3.12.3-3776AB.svg?style=for-the-badge&logo=python" alt="python">
     <img src=https://img.shields.io/badge/PyTorch-2.8.0-EE4C2C.svg?style=for-the-badge&logo=pytorch>
     <img src=https://img.shields.io/badge/Lightning-2.5.4-purple?style=for-the-badge&logo=lightning>
 </div>
 <div align=center>
+    <img src="https://img.shields.io/badge/CUDA-12.9-76B900?style=for-the-badge&logo=nvidia" alt="CUDA">
     <img src="https://img.shields.io/badge/UV-gray?style=for-the-badge&logo=uv&logoColor=white&labelColor=DE5FE9" alt="UV">
     <img src="https://img.shields.io/badge/Docker-gray?style=for-the-badge&logo=docker&logoColor=white&labelColor=%23007FFF" alt="Docker">
     <img src="https://img.shields.io/badge/Wandb-gray?style=for-the-badge&logo=weightsandbiases" alt="wandb">
-    <a href="https://arxiv.org/abs/2607.04812">
+    <!-- <a href="https://arxiv.org/abs/2607.04812">
       <img src="https://img.shields.io/badge/arxiv-black?style=for-the-badge&logo=arxiv" alt="arxiv">
-    </a>
+    </a> -->
 </div>
 
 <p align="center">
@@ -232,6 +240,18 @@ The configuration files default to CLIP-L/14. To use the CLIP-B/16 checkpoint, c
 Please, consider citing this work with:
 
 ```bibtex
+@Article{tgrip2027,
+    AUTHOR = {Antunes-García, Miguel and Montiel-Marín, Santiago and Sánchez-García, Fabio and Gutiérrez-Moreno, Rodrigo and Barea, Rafael and Bergasa, Luis M.},
+    TITLE = {TGRIP: A Text-Guided Approach to Vehicle Instance Prediction in Autonomous Driving},
+    JOURNAL = {Image and Vision Computing},
+    VOLUME = {178},
+    YEAR = {2027},
+    ARTICLE-NUMBER = {106300},
+    URL = {https://www.sciencedirect.com/science/article/pii/S0262885626004075},
+    ISSN = {0262-8856},
+    DOI = {10.1016/j.imavis.2026.106300}
+}
+
 @misc{antunesgarcía2026tgriptextguidedapproachvehicle,
       title={TGRIP: A Text-Guided Approach to Vehicle Instance Prediction in Autonomous Driving}, 
       author={Miguel Antunes-García and Santiago Montiel-Marín and Fabio Sánchez-García and Rodrigo Gutiérrez-Moreno and Rafael Barea and Luis M. Bergasa},
