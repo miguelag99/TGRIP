@@ -17,11 +17,12 @@
 <p align="center">
     📝 <a href="https://www.sciencedirect.com/science/article/pii/S0262885626004075">Image and Vision Computing</a> ·
     📔 <a href="https://arxiv.org/abs/2607.04812">arXiv</a> ·
-    🏋️‍♂️ <a href="https://github.com/miguelag99/TGRIP/releases/tag/v1.1.0">Weights</a>
+    🏋️‍♂️ <a href="https://github.com/miguelag99/TGRIP/releases/tag/v1.1.0">Weights</a> ·
+    🤗 <a href="https://huggingface.co/collections/miguelag99/tgrip-6b2123a3e7a3e9bcc95590c4">Hugging Face</a>
 </p>
 
 <div align=center>
-    <img src="https://img.shields.io/badge/Changelog-v1.1.0-2ea44f?style=for-the-badge" alt="CHANGELOG">
+    <img src="https://img.shields.io/badge/Changelog-v1.2.0-2ea44f?style=for-the-badge" alt="CHANGELOG">
     <img src="https://img.shields.io/badge/Python-3.12.3-3776AB.svg?style=for-the-badge&logo=python" alt="python">
     <img src=https://img.shields.io/badge/PyTorch-2.8.0-EE4C2C.svg?style=for-the-badge&logo=pytorch>
     <img src=https://img.shields.io/badge/Lightning-2.5.4-purple?style=for-the-badge&logo=lightning>
@@ -134,7 +135,7 @@ For long range evaluation, the optimized post-processing kernel is `model.postpr
 
 ## 2. Installation and Usage
 
-[![CHANGELOG](https://img.shields.io/badge/Changelog-v1.1.0-2ea44f?style=for-the-badge)](https://github.com/miguelag99/TGRIP/blob/main/CHANGELOG.md)
+[![CHANGELOG](https://img.shields.io/badge/Changelog-v1.2.0-2ea44f?style=for-the-badge)](https://github.com/miguelag99/TGRIP/blob/main/CHANGELOG.md)
 
 The whole code is implemented inside a Docker image to ensure reproducibility and ease of use. The image is based on the official PyTorch image with CUDA support and includes all the necessary dependencies to run the code.
 The project specific dependencies are installed using [uv](https://docs.astral.sh/uv/) in a virtual environment within the shared folder between the host and the container.
@@ -218,15 +219,37 @@ The configurations are [eval_baseline.yaml](./configs/eval_baseline.yaml) and [e
 
 ## 3. Model checkpoints
 
-The model checkpoints for the different versions of TGRIP are available in the [TGRIP GitHub repository](https://github.com/miguelag99/TGRIP/releases/tag/v1.1.0).
+The checkpoints are available on the [Hugging Face Hub](https://huggingface.co/collections/miguelag99/tgrip-6b2123a3e7a3e9bcc95590c4) (safetensors) and as [GitHub release assets](https://github.com/miguelag99/TGRIP/releases/tag/v1.1.0) (Lightning `.ckpt`).
 
-| Checkpoint Name | Download Link |
-|-----------------|---------------|
-| TGRIP_visual_CLIPL14.ckpt | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPL14.ckpt) |
-| TGRIP_visual_CLIPL14_short.ckpt | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPL14_short.ckpt) |
-| TGRIP_visual_CLIPB16.ckpt | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPB16.ckpt) |
-| BEVPredFormer_scale05.ckpt (baseline, long range) | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/BEVPredFormer_scale05.ckpt) |
-| BEVPredFormer_scale05_short_range.ckpt (baseline, short range) | [Download](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/BEVPredFormer_scale05_short_range.ckpt) |
+| Model | Range | Hugging Face | GitHub release |
+|-------|-------|--------------|----------------|
+| TGRIP, CLIP-L/14 | long (100x100 m) | [miguelag99/TGRIP-CLIPL14](https://huggingface.co/miguelag99/TGRIP-CLIPL14) | [TGRIP_visual_CLIPL14.ckpt](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPL14.ckpt) |
+| TGRIP, CLIP-B/16 | long (100x100 m) | [miguelag99/TGRIP-CLIPB16](https://huggingface.co/miguelag99/TGRIP-CLIPB16) | [TGRIP_visual_CLIPB16.ckpt](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPB16.ckpt) |
+| TGRIP, CLIP-B/16 | short (30x30 m) | [miguelag99/TGRIP-CLIPB16-short](https://huggingface.co/miguelag99/TGRIP-CLIPB16-short) | [TGRIP_visual_CLIPL14_short.ckpt](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/TGRIP_visual_CLIPL14_short.ckpt) |
+| BEVPredFormer (baseline) | long (100x100 m) | [miguelag99/BEVPredFormer](https://huggingface.co/miguelag99/BEVPredFormer) | [BEVPredFormer_scale05.ckpt](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/BEVPredFormer_scale05.ckpt) |
+| BEVPredFormer (baseline) | short (30x30 m) | [miguelag99/BEVPredFormer-short](https://huggingface.co/miguelag99/BEVPredFormer-short) | [BEVPredFormer_scale05_short_range.ckpt](https://github.com/miguelag99/TGRIP/releases/download/v1.1.0/BEVPredFormer_scale05_short_range.ckpt) |
+
+`TGRIP_visual_CLIPL14_short.ckpt` keeps its release name, but it was trained with CLIP-B/16 embeddings (512-dim semantic head): evaluate it with the CLIP-B/16 settings below.
+
+### 3.1 Loading from Hugging Face
+
+Any task accepts a Hub checkpoint with `ckpt.path=hf://<repo_id>`; the weights are downloaded and cached automatically:
+
+```bash
+uv run tgrip/val.py ckpt.path=hf://miguelag99/TGRIP-CLIPL14
+uv run tgrip/val.py --config-name eval_baseline_short ckpt.path=hf://miguelag99/BEVPredFormer-short
+```
+
+The network can also be built and loaded directly in Python, without Hydra, through [`TGRIPModel`](./tgrip/hub.py) (`PyTorchModelHubMixin`). The repo's `config.json` stores the network configuration and the post-processing parameters of the checkpoint:
+
+```python
+from tgrip.hub import TGRIPModel
+
+model = TGRIPModel.from_pretrained("miguelag99/TGRIP-CLIPL14").cuda().eval()
+out = model(imgs, rots, trans, intrins, bev_aug, egoTin_to_seq, future_egomotion=future_egomotion)
+```
+
+The network uses the custom CUDA operators of this repository, so it must run inside its environment (see [Installation and Usage](#2-installation-and-usage)). The Hub repos are exported from the release checkpoints with [scripts/export_to_hub.py](./scripts/export_to_hub.py).
 
 The configuration files default to CLIP-L/14. To use the CLIP-B/16 checkpoint, change:
 

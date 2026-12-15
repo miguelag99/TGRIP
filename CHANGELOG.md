@@ -1,5 +1,14 @@
 # TGRIP Changelog
 
+- **v1.2.0** (December 2026)
+  - Checkpoints published on the Hugging Face Hub (safetensors), one repo per model.
+  - Added `tgrip.hub.TGRIPModel` (`PyTorchModelHubMixin`): `from_pretrained` builds the
+    network from the `config.json` of the Hub repo, without Hydra.
+  - `ckpt.path` accepts `hf://<repo_id>[@<revision>]` and local `.safetensors` files.
+  - Added `scripts/export_to_hub.py` to export, verify and upload the checkpoints.
+  - `TGRIP_visual_CLIPL14_short.ckpt` was trained with CLIP-B/16 embeddings; it is
+    published as `TGRIP-CLIPB16-short`.
+
 - **v1.1.0** (September 2026)
   - Fixed the view transform loop, which never fed a layer's output into the next
     one. Only the last layer reached the output, so the released weights are a
