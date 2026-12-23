@@ -8,6 +8,11 @@
   - Added `scripts/export_to_hub.py` to export, verify and upload the checkpoints.
   - `TGRIP_visual_CLIPL14_short.ckpt` was trained with CLIP-B/16 embeddings; it is
     published as `TGRIP-CLIPB16-short`.
+  - Security: `TGRIPModel.from_pretrained` only builds an allow-list of TGRIP classes from
+    the repo's `config.json`, and `sa_mode` / `attn_type` are no longer evaluated. Before,
+    an untrusted Hub repo could run arbitrary code when loaded. Only installs from `main`
+    were affected, no tagged release. Reported by Naman Devnani
+    ([GHSA-wm87-3r8r-2fjp](https://github.com/miguelag99/TGRIP/security/advisories/GHSA-wm87-3r8r-2fjp)).
 
 - **v1.1.0** (September 2026)
   - Fixed the view transform loop, which never fed a layer's output into the next
